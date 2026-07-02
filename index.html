@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Shower of Flowers - Social Experiment</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Work+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    
+    <!-- External Modular Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind Configuration Extrapolation from design.md -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1f1b11",
+                        "tertiary-fixed": "#baeed3",
+                        "secondary-fixed-dim": "#ffb3b1",
+                        "primary-fixed-dim": "#e8c404",
+                        "surface-tint": "#6f5d00",
+                        "secondary-container": "#db313f",
+                        "outline-variant": "#cfc6ac",
+                        "inverse-surface": "#343024",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#386852",
+                        "on-tertiary-container": "#366651",
+                        "on-primary-fixed": "#221b00",
+                        "on-secondary-fixed": "#410007",
+                        "outline": "#7e7760",
+                        "primary-fixed": "#ffe16a",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-variant": "#eae2d0",
+                        "surface-dim": "#e1d9c8",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f5eddb",
+                        "surface-container-high": "#efe8d6",
+                        "background": "#fff9ee",
+                        "on-tertiary-fixed-variant": "#1e4f3b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#6d5b00",
+                        "inverse-on-surface": "#f8f0de",
+                        "on-error": "#ffffff",
+                        "primary-container": "#f9d423",
+                        "surface": "#fff9ee",
+                        "secondary": "#b7102a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#6f5d00",
+                        "on-surface": "#1f1b11",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fff9ee",
+                        "surface-container-highest": "#eae2d0",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#9fd2b7",
+                        "on-secondary-fixed-variant": "#92001c",
+                        "inverse-primary": "#e8c404",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-surface-variant": "#4c4733",
+                        "secondary-fixed": "#ffdad8",
+                        "surface-container-low": "#fbf3e1",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#aee2c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "body-md": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Global App Header (Hidden on Landing screen) -->
+    <header id="app-header" class="bg-background border-b border-outline-variant full-width top-0 z-40 sticky hidden">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <button onclick="goToScreen('dashboard')" class="text-primary hover:bg-surface-variant/50 p-2 rounded-full flex items-center justify-center transition-all">
+                <span class="material-symbols-outlined text-[24px]">home</span>
+            </button>
+            <h1 onclick="goToScreen('landing')" class="font-headline-md text-2xl md:text-headline-md text-primary italic text-center cursor-pointer hover:opacity-85 transition-opacity">
+                Shower of Flowers
+            </h1>
+            <div class="flex items-center gap-3">
+                <!-- Session Reset button -->
+                <button onclick="confirmReset()" title="Reset All Progress" class="text-secondary hover:bg-red-50 p-2 rounded-full flex items-center justify-center transition-all">
+                    <span class="material-symbols-outlined text-[22px]">restart_alt</span>
+                </button>
+            </div>
+        </div>
+        <!-- Desktop Nav Sub-header -->
+        <nav id="desktop-subnav" class="hidden md:flex justify-center items-center w-full pb-4 gap-8 border-t border-outline-variant/30 pt-3">
+            <button id="nav-btn-dashboard" onclick="goToScreen('dashboard')" class="font-label-md text-label-md px-4 py-1.5 rounded-full transition-all">Dashboard</button>
+            <button id="nav-btn-random" onclick="enterModeFromNav('random')" class="font-label-md text-label-md px-4 py-1.5 rounded-full transition-all opacity-50 cursor-not-allowed" disabled>Random Draw</button>
+            <button id="nav-btn-grid" onclick="enterModeFromNav('grid')" class="font-label-md text-label-md px-4 py-1.5 rounded-full transition-all opacity-50 cursor-not-allowed" disabled>Browse List</button>
+        </nav>
+    </header>
+
+    <!-- MAIN INTERACTIVE CONTAINERS -->
+    <main class="flex-grow w-full max-w-container-max mx-auto">
+        
+        <!-- SCREEN 1: LANDING / WELCOME -->
+        <section id="screen-landing" class="page-transition flex flex-col pt-8 pb-32 md:pb-16 px-margin-mobile md:px-margin-desktop w-full gap-16">
+            <!-- Landing Header -->
+            <header class="flex justify-between items-center w-full py-4 border-b border-outline-variant">
+                <h1 class="font-headline-md text-2xl md:text-headline-md text-primary italic">Shower of Flowers</h1>
+            </header>
+
+            <!-- Hero Section -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12 mt-4 md:mt-8">
+                <div class="flex-1 flex flex-col gap-6 md:pr-12">
+                    <h2 class="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-background">
+                        Cultivate Depth in Every <span class="text-secondary italic">Moment</span>.
+                    </h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        A mobile-first digital card deck designed for a physical social experiment. Navigate through three levels of vulnerability, answer questions with your partner, and explore the power of public connection.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mt-4">
+                        <button onclick="goToScreen('dashboard')" class="bg-primary-container text-on-primary-container font-label-md text-label-md px-8 py-4 rounded-lg stylized-shadow hover:-translate-y-0.5 active:translate-y-0 transition-all border border-transparent flex items-center justify-center gap-2">
+                            Start Experiment
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-grow flex-shrink-0 w-full md:w-1/2 relative group max-w-lg">
+                    <!-- Decorative background blob -->
+                    <div class="absolute inset-0 bg-tertiary-container/30 rounded-3xl -rotate-3 scale-105 transition-transform group-hover:rotate-0 duration-500"></div>
+                    <div class="relative rounded-3xl overflow-hidden border border-outline-variant bg-surface-container p-2 shadow-sm">
+                        <img alt="Social Connection Experiment" class="w-full h-auto object-cover rounded-2xl aspect-square md:aspect-[4/5] bg-surface-variant" src="./images/cool_girl.jpg" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuBubv5b2-_RvthkuJMUU-FhjRUpbpVthJBsID9M2bWqltiZMXvUQJd6A24K0d_aONcC6isM4JhwuWYElZT075vl1TO74wFaXNk45F3P70HbrtDmQDD1SXF1OJuGJA46VJUM_UlF0wurH5DXZ_up9FncOaNxFi85FuL_RHqAZvEmzQPqDhmRrtAbf3n0jSUTQi-c4WGkiK5AKpad2WrkfaZ4OMstNKXMuCLeLELa6JNxweF1emSdCOrlBYeSP4bI16_77xtfjokmDFw'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Info Section -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="md:col-span-2 bg-secondary-container/10 border border-secondary/20 rounded-2xl p-8 flex flex-col md:flex-row gap-8 relative overflow-hidden group">
+                    <div class="flex-grow flex flex-col justify-center z-10 md:w-3/5">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-3">Vulnerable Dialogues</h3>
+                        <p class="font-body-md text-on-surface-variant mb-4 leading-relaxed">Vulnerability is the cornerstone of trust. Take turns drawing cards, speak from the heart, and explore the hidden layers of your relationships.</p>
+                        <button onclick="goToScreen('dashboard')" class="text-secondary font-label-md text-label-md flex items-center gap-2 w-fit group-hover:gap-3 transition-all">
+                            View Questions <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="relative w-full min-h-[160px] md:w-2/5 rounded-xl overflow-hidden border border-outline-variant bg-surface-container">
+                        <img class="w-full h-full object-cover" src="./images/random_yellow_start.jpg" alt="Vulnerability Flower" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuB90E-sURi0Zc85AAfVlxinj3mubGGtRrNmWmBvYqMs8hoPNZX2qqBybq-QXYCI7qI1v1tO1rNT7RDf4Jsg0zvLSJXGw1pB6YghDYkTBQdluRKGdbfKIOtGPfIYDd8NT8YGX7K4uzqzWnZy-P3wZJol9fB1qxQqUxjrjRtO7DCTfafz0Czb9tAxjRU3WdumzUUt_jE1RaozJ_4HWDJB2eSv8HzbSGyO0XmSyMvI5hUvzKQ_rCXLg9s4dapqA0ln0_n335_AwuYoEBk'">
+                    </div>
+                </div>
+                
+                <div class="bg-primary-container/10 border border-primary/20 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="material-symbols-outlined text-4xl text-primary mb-4">settings_accessibility</span>
+                        <h3 class="font-headline-md text-xl font-bold text-on-background mb-2">Social Design</h3>
+                        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Engineered for real-world interactions. Perfect for classrooms, workshops, and team retreats.</p>
+                    </div>
+                    <div class="mt-6 flex gap-2 justify-end">
+                        <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                        <span class="w-3 h-3 rounded-full bg-tertiary"></span>
+                        <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Attribution -->
+            <footer class="w-full text-center pt-8 border-t border-outline-variant/30 flex items-center justify-center gap-1.5 opacity-60">
+                <span class="material-symbols-outlined text-[16px] text-secondary">volunteer_activism</span>
+                <p class="font-body-md text-xs text-on-surface-variant">Interactive Experiment &bull; Inspired by Naji Ikka</p>
+            </footer>
+        </section>
+
+
+        <!-- SCREEN 2: ROUND SELECTION / DASHBOARD -->
+        <section id="screen-dashboard" class="page-transition flex flex-col px-margin-mobile md:px-margin-desktop py-8 md:py-12 w-full gap-8 hidden">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+                <h2 class="font-headline-lg-mobile md:font-headline-lg text-on-background mb-3">Choose Your Depth</h2>
+                <p class="font-body-lg text-on-surface-variant">Select a level of vulnerability to begin your reflective session. Each round is color-coded by intensity.</p>
+            </div>
+
+            <!-- Dashboard Bento Grid of Levels -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter items-stretch mb-12">
+                
+                <!-- ROUND 1: Casual / Icebreaker Card (Highlighted Visual Card) -->
+                <button onclick="triggerRoundSelection(1)" class="group relative rounded-2xl border border-primary bg-surface-container overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out text-left h-full flex flex-col justify-between p-6 md:p-8 min-h-[300px] md:-mt-4 shadow-md">
+                    <div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    <div class="z-10 w-full">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center border border-on-primary-container/20 shadow-md group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-[28px] filled-icon">waving_hand</span>
+                            </div>
+                            <span id="progress-badge-1" class="font-label-md text-xs bg-surface border border-primary/30 text-primary px-2.5 py-1 rounded-full font-semibold">0/12</span>
+                        </div>
+                        <h3 class="font-headline-md text-2xl text-on-background mb-2">Round 1: Casual</h3>
+                        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Light, engaging icebreakers to warm up, ease tension, and get comfortable with your partner.</p>
+                    </div>
+                    <div class="mt-8 flex justify-end items-center z-10 w-full border-t border-primary/20 pt-4">
+                        <span class="text-xs text-primary font-label-md opacity-0 group-hover:opacity-100 transition-opacity mr-2">Open Round</span>
+                        <span class="material-symbols-outlined text-primary group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                    </div>
+                </button>
+
+                <!-- ROUND 2: Deeper / Reflective Card (Standard Visual Card) -->
+                <button onclick="triggerRoundSelection(2)" class="group relative rounded-2xl border border-outline-variant bg-surface-container overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out text-left h-full flex flex-col justify-between p-6 md:p-8 min-h-[300px]">
+                    <div class="absolute inset-0 bg-tertiary-container/10 pointer-events-none"></div>
+                    <div class="z-10 w-full relative">
+                        <div class="w-12 h-12 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-[28px] filled-icon">psychology</span>
+                        </div>
+                        <h3 class="font-headline-md text-2xl text-on-background mb-2">Round 2: Reflective</h3>
+                        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Thoughtful prompts to explore memory, identity, daily routines, and moderate personal values.</p>
+                    </div>
+                    <div class="mt-8 flex justify-between items-center z-10 w-full border-t border-outline-variant/30 pt-4">
+                        <span id="progress-badge-2" class="font-label-md text-xs bg-surface border border-outline-variant text-on-surface px-2.5 py-1 rounded-full">0/12</span>
+                        <span class="material-symbols-outlined text-tertiary group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                    </div>
+                </button>
+
+                <!-- ROUND 3: Deep Vulnerability Card (Standard Visual Card) -->
+                <button onclick="triggerRoundSelection(3)" class="group relative rounded-2xl border border-outline-variant bg-surface-container overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out text-left h-full flex flex-col justify-between p-6 md:p-8 min-h-[300px]">
+                    <div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    <div class="z-10 w-full">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-secondary-container text-on-secondary rounded-full flex items-center justify-center border border-secondary/20 shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-[28px] filled-icon">favorite</span>
+                            </div>
+                            <span id="progress-badge-3" class="font-label-md text-xs bg-surface border border-outline-variant text-secondary px-2.5 py-1 rounded-full">0/12</span>
+                        </div>
+                        <h3 class="font-headline-md text-2xl text-on-background mb-2">Round 3: Vulnerability</h3>
+                        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">Challenging questions touching on fears, deep regrets, dreams, and intense self-perception.</p>
+                    </div>
+                    <div class="mt-8 flex justify-end items-center z-10 w-full border-t border-outline-variant/30 pt-4">
+                        <span class="text-xs text-secondary font-label-md opacity-0 group-hover:opacity-100 transition-opacity mr-2">Open Round</span>
+                        <span class="material-symbols-outlined text-secondary group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Global Status Bar -->
+            <div class="bg-surface-container-high rounded-xl p-6 border border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+                    <div>
+                        <h4 class="font-headline-md text-lg text-on-background">Your Progress Details</h4>
+                        <p id="global-stats-text" class="text-sm text-on-surface-variant">0 of 36 cards marked as Asked & Answered</p>
+                    </div>
+                </div>
+                <div class="w-full sm:w-48 bg-surface-variant rounded-full h-3 overflow-hidden border border-outline-variant/50">
+                    <div id="global-progress-bar" class="bg-primary h-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 3 (Mode A): RANDOM QUESTION PRESENTER (CARD VIEW) -->
+        <section id="screen-random" class="page-transition flex-grow flex flex-col px-margin-mobile md:px-margin-desktop py-8 max-w-4xl mx-auto w-full gap-6 hidden">
+            <!-- Screen Header -->
+            <div class="flex justify-between items-center w-full border-b border-outline-variant/30 pb-4">
+                <button onclick="goToScreen('dashboard')" class="text-on-surface-variant hover:text-on-background flex items-center gap-1 font-label-md">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Dashboard
+                </button>
+                <div id="random-round-badge" class="px-4 py-1.5 rounded-full text-xs font-label-md bg-primary-container text-on-primary-container">
+                    Round 1 • Casual
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="w-full flex items-center justify-between gap-4 mt-2">
+                <div class="flex-grow bg-surface-container-high rounded-full h-2 overflow-hidden border border-outline-variant/30">
+                    <div id="random-progress-bar" class="bg-primary h-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <span id="random-progress-label" class="text-xs font-label-md text-on-surface-variant whitespace-nowrap">0 / 12 Cards</span>
+            </div>
+
+            <!-- Dynamic Question Presenter Card -->
+            <div class="flex-grow flex items-center justify-center py-6 min-h-[50vh]">
+                <div id="random-card-box" class="bg-surface-container rounded-[32px] p-6 md:p-12 relative border border-outline-variant/30 illustrative-shadow overflow-hidden flex flex-col md:flex-row gap-8 items-center w-full max-w-3xl justify-between transition-all duration-300 transform scale-100">
+                    <!-- Background subtle tone -->
+                    <div id="random-card-bg" class="absolute inset-0 bg-primary-container opacity-[0.03] pointer-events-none"></div>
+                    
+                    <!-- Companion Illustration -->
+                    <div class="w-36 h-36 md:w-52 md:h-52 flex-shrink-0 relative z-10 flex items-center justify-center">
+                        <img id="random-card-companion" alt="Companion Illustration" class="w-full h-full object-contain filter drop-shadow-md transition-transform duration-500 hover:scale-105" src="./images/random_yellow_start.jpg" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuALnN3Y0CD2-nnxn0CYQahb28Nb15pDMVTfzmHIC5NEuVuVVEJDsy-tJsN9SF7C_gVrUYPticYUgKGd5G-P6Ub2syOkNceXZALuyFlcP6SShz42oYoItFom0s4-XPoWOhRRv1HrVQVlCxeg109OP3PQVAC_pZVVo11hewG69EpyiaLUToHq2FhMWYXX1xxtr1WCxbFN1wv9fa6v2eZ4b1xebEUF8RZgTZccFHEKs8unqIMEQACbgUR0KYA2fpCe5f9n1YDdrOivjFE'">
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="flex-grow flex flex-col justify-center relative z-10 w-full text-center md:text-left h-full">
+                        <div class="min-h-[160px] flex items-center justify-center md:justify-start">
+                            <h2 id="random-question-text" class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background leading-tight text-balance">
+                                Loading question...
+                            </h2>
+                        </div>
+
+                        <!-- Actions Area inside Card -->
+                        <div class="mt-6 flex flex-col sm:flex-row items-center gap-4 pt-6 border-t border-outline-variant/40 w-full">
+                            <button id="btn-next-question" onclick="nextRandomQuestion()" class="bg-primary-container text-on-primary-container text-label-md px-6 py-3.5 rounded-xl w-full sm:w-auto hover:bg-primary-fixed hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 illustrative-shadow group font-bold">
+                                Draw Next Card
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                            
+                            <div class="flex items-center gap-3 ml-0 sm:ml-auto mt-2 sm:mt-0">
+                                <span class="text-sm font-label-md text-on-surface-variant">Mark as Answered</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input id="random-asked-toggle" type="checkbox" class="sr-only peer" onchange="toggleAskedFromRandom()">
+                                    <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Actions -->
+            <div class="flex justify-between items-center mt-auto w-full pt-4 border-t border-outline-variant/20">
+                <button onclick="goToScreen('dashboard')" class="text-sm text-on-surface-variant hover:text-on-background flex items-center gap-1">
+                    <span class="material-symbols-outlined">arrow_back</span> Rounds
+                </button>
+                <button onclick="switchModeShortcut('grid')" class="bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-variant text-xs font-label-md px-4 py-2.5 rounded-full flex items-center gap-1.5 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">grid_view</span> Switch to Grid Browse
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SCREEN 4 (Mode B): QUESTION GRID VIEWER (LIST VIEW) -->
+        <section id="screen-grid" class="page-transition flex flex-col px-margin-mobile md:px-margin-desktop py-8 w-full gap-8 hidden">
+            <!-- Screen Header Hero -->
+            <section class="rounded-2xl overflow-hidden shadow-sm relative group border border-outline-variant/30 h-48 md:h-64 flex flex-col justify-end p-6 md:p-8">
+                <img alt="Community Group Reflections" class="absolute inset-0 w-full h-full object-cover" src="./images/group_of_people.jpg" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuBQLdkXIlmaWspFAmMHSlM9O8E6ozDwW3lrL7IMHif9aioqe4eICU1uobja0ryv47O_QPYxsuS07fDuBGYT0ekhn_E9p8FqiqN2Pm14P8J8UG_P8CypZMuUbn7u4-kjSZ4Z6QbAmrbn3R5CNS1dE7az4yZM8KCceW0myrvjQaSpzUW2DDiPhOzOiSlW_CnnU29Bs_sey6K1grpiZ-MMyLmOHx1G6KA73juRQoEQjokoMfJpK0FjVWmpi0ZnUPimzkDVKTh9OaihHsg'">
+                <div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-on-background/30 to-transparent"></div>
+                
+                <div class="relative z-10">
+                    <button onclick="goToScreen('dashboard')" class="text-white/80 hover:text-white flex items-center gap-1 font-label-md text-xs mb-3">
+                        <span class="material-symbols-outlined text-[16px]">arrow_back</span> Dashboard
+                    </button>
+                    <h2 id="grid-round-title" class="font-headline-lg-mobile md:font-headline-lg text-white mb-1">Round 1: Casual Connections</h2>
+                    <p id="grid-round-subtitle" class="font-body-md text-xs md:text-sm text-surface-container-highest max-w-xl opacity-90">Browse and select cards at your own pace. Tap any card to open it full screen.</p>
+                </div>
+            </section>
+
+            <!-- Filters & Controls -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-surface-container p-4 rounded-2xl border border-outline-variant/30">
+                <div class="flex gap-2">
+                    <button id="filter-btn-all" onclick="applyGridFilter('all')" class="font-label-md text-xs bg-primary text-on-primary px-4 py-2 rounded-full shadow-sm hover:bg-surface-tint transition-all">All Cards</button>
+                    <button id="filter-btn-unanswered" onclick="applyGridFilter('unanswered')" class="font-label-md text-xs bg-surface-container-lowest border border-outline-variant text-on-surface px-4 py-2 rounded-full hover:bg-surface-variant transition-all">Unanswered</button>
+                    <button id="filter-btn-answered" onclick="applyGridFilter('answered')" class="font-label-md text-xs bg-surface-container-lowest border border-outline-variant text-on-surface px-4 py-2 rounded-full hover:bg-surface-variant transition-all">Answered</button>
+                </div>
+                
+                <div class="flex gap-3 items-center flex-grow md:flex-none">
+                    <div class="relative flex-grow">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+                        <input id="grid-search-input" oninput="applyGridSearch(this.value)" class="w-full md:w-60 pl-10 pr-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-sm transition-all" placeholder="Search questions..." type="text">
+                    </div>
+                    <button onclick="switchModeShortcut('random')" class="bg-primary-container text-on-primary-container text-xs font-label-md px-4 py-2.5 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:bg-primary-fixed transition-colors flex-shrink-0" title="Switch to Draw Mode">
+                        <span class="material-symbols-outlined text-[16px]">shuffle</span> <span class="hidden sm:inline">Draw Mode</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Grid Layout -->
+            <div id="questions-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Question cards loaded dynamically by JS -->
+            </div>
+            
+            <!-- Empty Search State -->
+            <div id="grid-empty-state" class="hidden text-center py-12 flex flex-col items-center justify-center gap-4">
+                <span class="material-symbols-outlined text-outline text-5xl">find_in_page</span>
+                <p class="font-headline-md text-lg text-on-surface-variant">No questions match your query.</p>
+                <button onclick="clearGridFilters()" class="text-sm text-primary font-label-md underline">Clear Filters & Search</button>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- MOBILE BOTTOM BAR NAVIGATION (Mobile Only, Hidden on Landing page) -->
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-outline-variant py-2 px-6 flex justify-around items-center z-40 shadow-lg hidden">
+        <button onclick="goToScreen('dashboard')" id="mobile-nav-dashboard" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary transition-all">
+            <span class="material-symbols-outlined text-[24px]">home</span>
+            <span class="text-[10px] font-label-md">Home</span>
+        </button>
+        <button onclick="enterModeFromNav('random')" id="mobile-nav-random" class="flex flex-col items-center gap-0.5 text-on-surface-variant/40 cursor-not-allowed transition-all" disabled>
+            <span class="material-symbols-outlined text-[24px]">shuffle</span>
+            <span class="text-[10px] font-label-md">Draw</span>
+        </button>
+        <button onclick="enterModeFromNav('grid')" id="mobile-nav-grid" class="flex flex-col items-center gap-0.5 text-on-surface-variant/40 cursor-not-allowed transition-all" disabled>
+            <span class="material-symbols-outlined text-[24px]">grid_view</span>
+            <span class="text-[10px] font-label-md">Browse</span>
+        </button>
+    </nav>
+
+    <!-- CHOICE MODAL OVERLAY (Screen 2 triggers this on click) -->
+    <div id="choice-overlay" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-on-background/30 backdrop-blur-sm hidden transition-all duration-300 opacity-0" onclick="closeChoiceOverlayOnOuterClick(event)">
+        <div id="choice-modal-container" class="bg-background w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-outline-variant p-6 shadow-2xl transform translate-y-full sm:translate-y-0 sm:scale-95 transition-all duration-300">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <div id="modal-round-icon-box" class="w-10 h-10 rounded-full flex items-center justify-center shadow-sm">
+                        <span id="modal-round-icon" class="material-symbols-outlined text-[22px] text-white">waving_hand</span>
+                    </div>
+                    <div>
+                        <h3 id="modal-round-title" class="font-headline-md text-lg text-on-background">Round 1: Casual</h3>
+                        <p class="text-[11px] text-on-surface-variant font-body-md">Choose how you'd like to play this round</p>
+                    </div>
+                </div>
+                <button onclick="closeChoiceOverlay()" class="text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- Choice Options -->
+            <div class="flex flex-col gap-4">
+                <button onclick="launchMode('random')" class="group flex items-start gap-4 p-4 rounded-xl border border-outline-variant bg-surface-container hover:bg-primary-container/10 hover:border-primary transition-all text-left">
+                    <div class="w-10 h-10 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+                        <span class="material-symbols-outlined text-[20px] filled-icon">shuffle</span>
+                    </div>
+                    <div>
+                        <h4 class="font-headline-md text-base text-on-background group-hover:text-primary transition-colors">Draw Mode (Random Card)</h4>
+                        <p class="text-xs text-on-surface-variant font-body-md mt-1">Draw random cards one by one. The system tracks remaining cards to prevent duplicates.</p>
+                    </div>
+                </button>
+
+                <button onclick="launchMode('grid')" class="group flex items-start gap-4 p-4 rounded-xl border border-outline-variant bg-surface-container hover:bg-tertiary-container/20 hover:border-tertiary transition-all text-left">
+                    <div class="w-10 h-10 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+                        <span class="material-symbols-outlined text-[20px] filled-icon">grid_view</span>
+                    </div>
+                    <div>
+                        <h4 class="font-headline-md text-base text-on-background group-hover:text-tertiary transition-colors">Browse Mode (Grid List)</h4>
+                        <p class="text-xs text-on-surface-variant font-body-md mt-1">See all cards in a grid. Pick your own sequence and view prompts in fullscreen mode.</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULL SCREEN QUESTION OVERLAY (Grid View triggers this on card click) -->
+    <div id="fullscreen-question-overlay" class="fixed inset-0 z-50 flex flex-col justify-between p-6 md:p-8 bg-background hidden opacity-0 transition-opacity duration-300">
+        <!-- Top Navigation -->
+        <div class="flex justify-between items-center w-full max-w-4xl mx-auto">
+            <div class="flex items-center gap-3">
+                <span id="fullscreen-round-badge" class="px-4 py-1.5 rounded-full text-xs font-label-md">
+                    Round 1 • Casual
+                </span>
+                <span id="fullscreen-progress-label" class="text-xs font-label-md text-on-surface-variant">Card 1 / 12</span>
+            </div>
+            <button onclick="closeFullscreenQuestion()" class="text-on-surface-variant hover:bg-surface-variant/50 p-3 rounded-full transition-colors flex items-center justify-center shadow-sm border border-outline-variant/30">
+                <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+        </div>
+        
+        <!-- Center Question Display -->
+        <div class="flex-grow flex items-center justify-center max-w-4xl mx-auto w-full my-8">
+            <div class="flex flex-col items-center justify-center gap-4 text-center">
+                <span class="material-symbols-outlined text-6xl text-outline/30 animate-pulse">format_quote</span>
+                <h2 id="fullscreen-question-text" class="font-headline-xl text-[28px] sm:text-[38px] md:text-headline-xl text-center text-on-background leading-snug px-4 md:px-12 max-w-3xl">
+                    Question text goes here...
+                </h2>
+            </div>
+        </div>
+        
+        <!-- Bottom Controls -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full max-w-4xl mx-auto border-t border-outline-variant/30 pt-6">
+            <!-- Toggle Asked state -->
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <span class="text-sm font-label-md text-on-surface-variant">Mark as Answered</span>
+                <button id="fullscreen-asked-btn" onclick="toggleFullscreenQuestionAsked()" class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center transition-all hover:bg-surface-variant/30 shadow-sm">
+                    <span class="material-symbols-outlined text-[22px]">check</span>
+                </button>
+            </div>
+            
+            <!-- Prev / Next Card Navigation -->
+            <div class="flex gap-4 w-full sm:w-auto">
+                <button onclick="navigateFullscreen(-1)" class="flex-1 sm:flex-none border border-outline text-on-surface hover:bg-surface-variant/30 px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 font-label-md shadow-sm">
+                    <span class="material-symbols-outlined">arrow_back</span> Prev
+                </button>
+                <button onclick="navigateFullscreen(1)" class="flex-1 sm:flex-none bg-primary-container text-on-primary-container hover:bg-primary-fixed px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 font-label-md shadow-sm font-bold">
+                    Next <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE INFO MODAL -->
+    <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-background/30 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="closeProfileModalOnOuterClick(event)">
+        <div class="bg-background w-full max-w-sm rounded-2xl border border-outline-variant p-6 shadow-2xl relative">
+            <button onclick="closeProfileInfo()" class="absolute top-4 right-4 text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+            <div class="flex flex-col items-center text-center gap-4 mt-2">
+                <div class="w-20 h-20 rounded-full overflow-hidden border border-outline-variant shadow-md">
+                    <img alt="User Avatar" class="w-full h-full object-cover" src="./images/little_girl.jpg" onerror="this.outerHTML='<span class=\'text-2xl font-label-md text-primary\'>SF</span>'">
+                </div>
+                <div>
+                    <h3 class="font-headline-md text-xl text-on-background">Social Experimenter</h3>
+                    <p class="text-xs text-on-surface-variant font-body-md mt-1">Live Social Connection Dashboard</p>
+                </div>
+                <div class="w-full border-t border-outline-variant/30 pt-4 mt-2 text-left flex flex-col gap-2.5">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-on-surface-variant">Round 1 Progress:</span>
+                        <span id="profile-prog-1" class="font-label-md text-on-background font-semibold font-semibold">0 / 12</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-on-surface-variant">Round 2 Progress:</span>
+                        <span id="profile-prog-2" class="font-label-md text-on-background font-semibold font-semibold">0 / 12</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-on-surface-variant">Round 3 Progress:</span>
+                        <span id="profile-prog-3" class="font-label-md text-on-background font-semibold font-semibold font-semibold">0 / 12</span>
+                    </div>
+                </div>
+                <button onclick="confirmReset(); closeProfileInfo();" class="mt-4 w-full bg-secondary-container text-on-secondary font-label-md text-sm py-3 rounded-xl hover:bg-secondary transition-all shadow-sm flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">restart_alt</span> Reset Session Progress
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load external modular JS logic -->
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
